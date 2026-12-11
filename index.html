@@ -58,6 +58,13 @@
     <p>Renamio 是一款 Mac 上的批量重命名工具。把文件或文件夹加入列表，选择一条规则，列表会立刻显示每个文件改名后的样子，确认无误后再统一执行。</p>
     <figure><img src="images/main-window.jpg" alt="Renamio 主界面：上方是规则设置，下方是预览列表" loading="lazy"><figcaption>Renamio 主界面：上方是规则设置，下方是预览列表</figcaption></figure>
 
+    <p>添加文件的方式很灵活，文件和文件夹都可以处理：</p>
+    <ul>
+      <li><strong>可以分多次添加</strong>：每次选择的文件或文件夹都会接到列表后面，可以反复添加、继续补充。同一个文件添加两次时，列表里只会出现一次。</li>
+      <li><strong>文件夹也可以改名</strong>：勾选「改名对目录生效」后，文件夹里的子文件夹会和文件一起出现在列表里，用同样的规则改名。</li>
+      <li><strong>可以逐级处理子目录</strong>：勾选「加载子目录文件」后，文件夹里面所有层级的子文件夹都会被读取，其中的文件一起加入列表。</li>
+    </ul>
+
     <p>它提供 8 种规则，覆盖日常整理文件时最常见的需求：</p>
     <table>
       <tr><th>规则</th><th>用途</th></tr>
@@ -94,17 +101,28 @@
       <li><strong>检查预览</strong>：在「预览」列表中查看新名称，状态为「就绪」的文件会被处理。</li>
       <li><strong>执行</strong>：点击右下角的「开始重命名」。完成后如需恢复，点击「撤销重命名」。</li>
     </ol>
+    <p>添加文件可以分多次进行。例如先添加「下载」文件夹，再从别处补充几个文件，它们会一起出现在同一个列表里。列表底部的状态栏会显示当前共有多少个文件夹和文件。</p>
     <figure><img src="images/step-add-files.jpg" alt="添加文件：点击「添加文件…」，或把文件拖进虚线框；右侧的规则下拉框用于选择规则" loading="lazy"><figcaption>添加文件：点击「添加文件…」，或把文件拖进虚线框；右侧的规则下拉框用于选择规则</figcaption></figure>
 
 
-    <h3>添加文件时的三个选项</h3>
+    <h3>子文件夹的读取范围</h3>
+    <p>添加一个文件夹时，它里面的子文件夹要不要读取、要不要改名，由「添加文件…」右边的两个选项决定：</p>
     <table>
       <tr><th>选项</th><th>作用</th></tr>
-      <tr><td>加载子目录文件</td><td>添加文件夹时，连同它里面所有子文件夹中的文件一起读取。不勾选时只读取文件夹直接包含的文件。</td></tr>
-      <tr><td>改名对目录生效</td><td>让文件夹里的子文件夹也进入列表，这样子文件夹也可以改名。</td></tr>
-      <tr><td>清空文件</td><td>移除列表中的全部内容，不影响硬盘上的文件。</td></tr>
+      <tr><td>加载子目录文件</td><td>逐级读取文件夹下所有子文件夹中的文件。不勾选时只读取文件夹直接包含的文件。</td></tr>
+      <tr><td>改名对目录生效</td><td>让子文件夹本身也进入列表，这样子文件夹可以用规则改名。</td></tr>
     </table>
-    <p>注意：添加一个文件夹时，文件夹本身不会出现在列表里，出现在列表里的是它里面的内容。</p>
+    <p>两个选项都勾选或都不勾选时，读取的范围不同：</p>
+    <table>
+      <tr><th>勾选情况</th><th>列表中出现的内容</th></tr>
+      <tr><td>都不勾选</td><td>只有所选文件夹直接包含的文件</td></tr>
+      <tr><td>只勾选「改名对目录生效」</td><td>所选文件夹直接包含的文件和子文件夹</td></tr>
+      <tr><td>只勾选「加载子目录文件」</td><td>所有层级子文件夹中的文件，子文件夹本身不出现</td></tr>
+      <tr><td>两个都勾选</td><td>所有层级的子文件夹，以及其中的文件</td></tr>
+    </table>
+    <p>这两个选项在添加文件之后仍然可以随时勾选或取消，列表会按新的范围重新读取。</p>
+    <p>注意：你添加的那个文件夹本身不会出现在列表里，出现在列表里的是它里面的内容。想给几个文件夹改名，可以添加它们的上一级文件夹，再勾选「改名对目录生效」。隐藏的文件和文件夹不会被读取。</p>
+    <p>「清空文件」按钮用于移除列表中的全部内容，不影响硬盘上的文件。</p>
 
     <h3>预览列表</h3>
     <p>列表显示当前名称、新名称、状态、大小、创建时间和修改时间。双击某一列的标题可以按这一列排序：第一次双击为升序，第二次为降序，第三次恢复默认顺序。</p>
@@ -204,7 +222,7 @@
     <h3>更改后缀</h3>
     <p>把列表中文件的后缀统一换成你填写的后缀。开头的点写不写都可以，例如填 <code>jpg</code> 或 <code>.jpg</code> 效果相同。留空表示删除后缀。原来没有后缀的文件会直接加上这个后缀。</p>
     <div class="example"><span>例：</span>填写 <code>jpeg</code>，<code>照片.jpg</code> 变为 <code>照片.jpeg</code>。</div>
-    <p>注意：这个规则只改后缀，不会转换文件格式。</p>
+    <p>注意：这个规则只改后缀，不会转换文件格式。列表中的文件夹没有后缀，不受这条规则影响。</p>
     <figure><img src="images/rule-extension.jpg" alt="更改后缀：填写 md，所有文件的后缀改为 .md，没有后缀的文件也会加上" loading="lazy"><figcaption>更改后缀：填写 md，所有文件的后缀改为 .md，没有后缀的文件也会加上</figcaption></figure>
 
 
@@ -315,6 +333,7 @@
       <li><strong>Undo:</strong> click <code>撤销重命名</code> (Undo Rename) to restore the names from the last rename.</li>
       <li><strong>Conflict detection:</strong> files that would end up with a duplicate or occupied name are marked and left untouched.</li>
       <li><strong>Move, copy or delete:</strong> the buttons above the list act on files marked <code>就绪</code> (ready). <code>删除就绪</code> moves files to the Trash, so they can be restored.</li>
+      <li><strong>Files and folders:</strong> add files and folders as many times as you like. Folders inside the folders you add can also be renamed (<code>改名对目录生效</code>), and files in all nested subfolders can be loaded (<code>加载子目录文件</code>).</li>
       <li><strong>Private:</strong> the app does not connect to the internet and only accesses the files you choose. See the <a href="privacy.html">Privacy Policy</a>.</li>
       <li><strong>Languages:</strong> Simplified Chinese, Traditional Chinese and English.</li>
     </ul>
