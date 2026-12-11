@@ -30,6 +30,9 @@
   .card p { margin: 0; font-size: 16px; color: var(--sub); }
   .example { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 8px 0 16px; font-size: 16px; }
   .example span { color: var(--sub); }
+  figure { margin: 14px 0 18px; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+  figcaption { font-size: 14px; color: var(--sub); text-align: center; margin-top: 6px; }
   hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
 </style>
 </head>
@@ -53,6 +56,8 @@
   <section id="intro">
     <h2>功能介绍</h2>
     <p>Renamio 是一款 Mac 上的批量重命名工具。把文件或文件夹加入列表，选择一条规则，列表会立刻显示每个文件改名后的样子，确认无误后再统一执行。</p>
+    <figure><img src="images/main-window.jpg" alt="Renamio 主界面：上方是规则设置，下方是预览列表" loading="lazy"><figcaption>Renamio 主界面：上方是规则设置，下方是预览列表</figcaption></figure>
+
     <p>它提供 8 种规则，覆盖日常整理文件时最常见的需求：</p>
     <table>
       <tr><th>规则</th><th>用途</th></tr>
@@ -89,6 +94,8 @@
       <li><strong>检查预览</strong>：在「预览」列表中查看新名称，状态为「就绪」的文件会被处理。</li>
       <li><strong>执行</strong>：点击右下角的「开始重命名」。完成后如需恢复，点击「撤销重命名」。</li>
     </ol>
+    <figure><img src="images/step-add-files.jpg" alt="添加文件：点击「添加文件…」，或把文件拖进虚线框；右侧的规则下拉框用于选择规则" loading="lazy"><figcaption>添加文件：点击「添加文件…」，或把文件拖进虚线框；右侧的规则下拉框用于选择规则</figcaption></figure>
+
 
     <h3>添加文件时的三个选项</h3>
     <table>
@@ -101,6 +108,8 @@
 
     <h3>预览列表</h3>
     <p>列表显示当前名称、新名称、状态、大小、创建时间和修改时间。双击某一列的标题可以按这一列排序：第一次双击为升序，第二次为降序，第三次恢复默认顺序。</p>
+    <figure><img src="images/preview-list.jpg" alt="预览列表：新名称随规则设置即时更新，「就绪」的文件会被处理" loading="lazy"><figcaption>预览列表：新名称随规则设置即时更新，「就绪」的文件会被处理</figcaption></figure>
+
   </section>
 
   <section id="rules">
@@ -118,6 +127,8 @@
       <tr><td>排序依据</td><td>决定哪个文件排第一。可以按名称、大小、创建时间、修改时间来排，每种可选升序或降序，也可以添加多个排序依据逐级比较。不设置时按列表当前的顺序编号。</td></tr>
     </table>
     <div class="example"><span>例：</span>前缀填「照片-」，起始为 1，位数为 3，按修改时间升序，得到 <code>照片-001.jpg</code>、<code>照片-002.jpg</code>、<code>照片-003.jpg</code>。</div>
+    <figure><img src="images/rule-numbering.jpg" alt="排序编号：前缀「IMG-」、后缀「-照片」，按大小降序编号" loading="lazy"><figcaption>排序编号：前缀「IMG-」、后缀「-照片」，按大小降序编号</figcaption></figure>
+
 
     <h3>日期命名</h3>
     <p>用文件自身的时间作为新名称，原来的名称不再保留。</p>
@@ -128,6 +139,8 @@
     </table>
     <p>自定义格式时，用 <code>yyyy</code> 表示年、<code>MM</code> 表示月、<code>dd</code> 表示日、<code>HH</code> 表示时、<code>mm</code> 表示分、<code>ss</code> 表示秒，其它文字原样保留。格式中不能使用 <code>/</code> 和 <code>:</code>。</p>
     <div class="example"><span>例：</span>选择格式 <code>yyyyMMdd_HHmmss</code>，得到 <code>20261210_143025.jpg</code>。</div>
+    <figure><img src="images/rule-date.jpg" alt="日期命名：按创建时间命名，格式为 yyyyMMdd-HHmmss；时间相同的文件依次加上 -1、-2" loading="lazy"><figcaption>日期命名：按创建时间命名，格式为 yyyyMMdd-HHmmss；时间相同的文件依次加上 -1、-2</figcaption></figure>
+
 
     <h3>加减前后缀</h3>
     <p>在名称的开头或结尾添加文字，或者删除开头、结尾的若干字符。填写删除数量时，先执行删除，再添加前缀和后缀。</p>
@@ -138,6 +151,8 @@
       <tr><td>删除后 n 个字符</td><td>去掉名称结尾的 n 个字符。</td></tr>
     </table>
     <div class="example"><span>例：</span>名称为 <code>IMG_北京之旅.jpg</code>，设置「删除前 4 个字符」并添加前缀「旅行-」，得到 <code>旅行-北京之旅.jpg</code>。</div>
+    <figure><img src="images/rule-prefixsuffix.jpg" alt="加减前后缀：删除开头 5 个字符，再加前缀「文档-」" loading="lazy"><figcaption>加减前后缀：删除开头 5 个字符，再加前缀「文档-」</figcaption></figure>
+
 
     <h3>匹配替换</h3>
     <p>把名称中出现的某些文字替换成别的文字。替换的是名称中所有出现的位置，后缀不受影响。</p>
@@ -148,6 +163,8 @@
       <li>默认区分大小写，不希望区分时取消勾选「区分大小写」。</li>
     </ol>
     <div class="example"><span>例：</span>查找「IMG」并替换为「照片」，<code>IMG_001.jpg</code> 变为 <code>照片_001.jpg</code>。</div>
+    <figure><img src="images/rule-replace.jpg" alt="匹配替换：已添加的小规则显示在输入框下方，新名称即时更新" loading="lazy"><figcaption>匹配替换：已添加的小规则显示在输入框下方，新名称即时更新</figcaption></figure>
+
 
     <h4>从表格导入</h4>
     <p>需要替换的内容很多时，可以把它们整理在表格里，一次导入：</p>
@@ -161,6 +178,8 @@
     <h3>字母大小写</h3>
     <p>对名称中的英文字母进行转换，有四种方式：全部小写、全部大写、每个词首字母大写、首字母大写。</p>
     <div class="example"><span>例：</span><code>my holiday photo.jpg</code> 选择「每个词首字母大写」后，变为 <code>My Holiday Photo.jpg</code>。</div>
+    <figure><img src="images/rule-case.jpg" alt="字母大小写：选择「每个词首字母大写」" loading="lazy"><figcaption>字母大小写：选择「每个词首字母大写」</figcaption></figure>
+
 
     <h3>字符清理</h3>
     <p>勾选需要清理的项目，可以同时勾选多项：</p>
@@ -179,11 +198,15 @@
       <tr><td>去汉字</td><td>删除名称中的全部汉字，中文标点保留。</td></tr>
       <tr><td>去标点符号</td><td>删除名称中的全部标点符号。</td></tr>
     </table>
+    <figure><img src="images/rule-cleanup.jpg" alt="字符清理：同时勾选「去表情符号」和「去标点符号」" loading="lazy"><figcaption>字符清理：同时勾选「去表情符号」和「去标点符号」</figcaption></figure>
+
 
     <h3>更改后缀</h3>
     <p>把列表中文件的后缀统一换成你填写的后缀。开头的点写不写都可以，例如填 <code>jpg</code> 或 <code>.jpg</code> 效果相同。留空表示删除后缀。原来没有后缀的文件会直接加上这个后缀。</p>
     <div class="example"><span>例：</span>填写 <code>jpeg</code>，<code>照片.jpg</code> 变为 <code>照片.jpeg</code>。</div>
     <p>注意：这个规则只改后缀，不会转换文件格式。</p>
+    <figure><img src="images/rule-extension.jpg" alt="更改后缀：填写 md，所有文件的后缀改为 .md，没有后缀的文件也会加上" loading="lazy"><figcaption>更改后缀：填写 md，所有文件的后缀改为 .md，没有后缀的文件也会加上</figcaption></figure>
+
 
     <h3>查找与筛选</h3>
     <p>这条规则不修改名称，它的作用是从列表中挑选文件。被选中的文件状态为「就绪」，之后可以对它们执行移动、拷贝或删除。</p>
@@ -197,6 +220,8 @@
     </table>
     <p>「名称匹配」和「文件类型」同时设置时，两个条件都要满足才会被选中。两者都留空时，这条规则不生效。</p>
     <div class="example"><span>例：</span>想整理 2025 年的照片。勾选类型 <code>jpg</code>，「名称匹配」填写 <code>2025</code>，列表中名称含 2025 的 jpg 文件变为「就绪」，然后点击「移动就绪」，把它们移到专门的文件夹。</div>
+    <figure><img src="images/rule-filter.jpg" alt="查找与筛选：「名称匹配」填写 a，名称中含有 a 的文件为「就绪」，其余为「未匹配筛选」" loading="lazy"><figcaption>查找与筛选：「名称匹配」填写 a，名称中含有 a 的文件为「就绪」，其余为「未匹配筛选」</figcaption></figure>
+
   </section>
 
   <section id="status">
@@ -214,6 +239,8 @@
       <tr><td>读取不到时间</td><td>使用「日期命名」时，系统读不到这个文件的时间。</td></tr>
     </table>
     <p>使用「查找与筛选」规则时，被选中的文件即使名称不变，状态也是「就绪」，这样可以对它们执行移动、拷贝或删除。</p>
+    <figure><img src="images/status.jpg" alt="状态示例：就绪、无变化和与其他结果重名" loading="lazy"><figcaption>状态示例：就绪、无变化和与其他结果重名</figcaption></figure>
+
   </section>
 
   <section id="actions">
