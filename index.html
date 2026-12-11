@@ -5,52 +5,256 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Renamio 支持页 · Support</title>
 <style>
-  :root { color-scheme: light dark; }
-  body { margin: 0; font: 17px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: #f5f5f7; color: #1d1d1f; }
-  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 4px; }
-  h2 { font-size: 20px; margin: 40px 0 12px; padding-top: 24px; border-top: 1px solid #d2d2d7; }
-  h3 { font-size: 17px; margin: 24px 0 4px; }
-  p { margin: 0 0 10px; }
-  .sub { color: #6e6e73; margin-bottom: 28px; }
-  a { color: #0066cc; }
-  header a { font-size: 15px; }
+  :root { color-scheme: light dark; --bg: #f5f5f7; --fg: #1d1d1f; --sub: #6e6e73; --line: #d2d2d7; --card: #fff; --link: #0066cc; }
   @media (prefers-color-scheme: dark) {
-    body { background: #000; color: #f5f5f7; }
-    h2 { border-color: #38383c; }
-    .sub { color: #98989d; }
-    a { color: #2997ff; }
+    :root { --bg: #000; --fg: #f5f5f7; --sub: #98989d; --line: #38383c; --card: #1c1c1e; --link: #2997ff; }
   }
+  body { margin: 0; font: 17px/1.7 -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif; background: var(--bg); color: var(--fg); }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 36px; line-height: 1.2; margin: 0 0 6px; }
+  h2 { font-size: 24px; margin: 48px 0 14px; padding-top: 28px; border-top: 1px solid var(--line); }
+  h3 { font-size: 19px; margin: 30px 0 8px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0 0 12px; padding-left: 24px; }
+  li { margin: 4px 0; }
+  .sub { color: var(--sub); margin-bottom: 20px; }
+  a { color: var(--link); }
+  nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; margin-bottom: 8px; }
+  code { font: 15px/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 16px; font-size: 16px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--sub); font-weight: 600; white-space: nowrap; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 8px 0 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card strong { display: block; margin-bottom: 4px; }
+  .card p { margin: 0; font-size: 16px; color: var(--sub); }
+  .example { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin: 8px 0 16px; font-size: 16px; }
+  .example span { color: var(--sub); }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
 </style>
 </head>
 <body>
 <main>
   <header>
     <h1>Renamio 支持</h1>
-    <p class="sub">Renamio Support · macOS 批量文件重命名工具</p>
-    <p><a href="privacy.html">隐私政策 / Privacy Policy</a></p>
+    <p class="sub">macOS 批量文件重命名工具 · Renamio Support</p>
+    <nav>
+      <a href="#intro">功能介绍</a>
+      <a href="#highlights">特点</a>
+      <a href="#start">快速上手</a>
+      <a href="#rules">规则详解</a>
+      <a href="#status">状态说明</a>
+      <a href="#actions">批量操作</a>
+      <a href="#faq">常见问题</a>
+      <a href="privacy.html">隐私政策</a>
+    </nav>
   </header>
 
-  <section>
+  <section id="intro">
+    <h2>功能介绍</h2>
+    <p>Renamio 是一款 Mac 上的批量重命名工具。把文件或文件夹加入列表，选择一条规则，列表会立刻显示每个文件改名后的样子，确认无误后再统一执行。</p>
+    <p>它提供 8 种规则，覆盖日常整理文件时最常见的需求：</p>
+    <table>
+      <tr><th>规则</th><th>用途</th></tr>
+      <tr><td>排序编号</td><td>按顺序给文件编号，例如 <code>照片-001.jpg</code></td></tr>
+      <tr><td>日期命名</td><td>用文件的创建或修改时间命名，例如 <code>20261210_143025.jpg</code></td></tr>
+      <tr><td>加减前后缀</td><td>在名称前后添加文字，或删除开头、结尾的若干字符</td></tr>
+      <tr><td>匹配替换</td><td>把名称中的某些文字替换成别的文字</td></tr>
+      <tr><td>字母大小写</td><td>把英文字母转成大写、小写或首字母大写</td></tr>
+      <tr><td>字符清理</td><td>去掉空格、数字、表情符号等不需要的字符</td></tr>
+      <tr><td>更改后缀</td><td>统一修改文件的扩展名</td></tr>
+      <tr><td>查找与筛选</td><td>按名称或类型挑选文件，再统一移动、拷贝或删除</td></tr>
+    </table>
+    <p>除改名之外，你还可以把选中的文件移到废纸篓、移动到别的文件夹，或者拷贝一份到别的文件夹。</p>
+  </section>
+
+  <section id="highlights">
+    <h2>特点</h2>
+    <div class="cards">
+      <div class="card"><strong>先预览，后执行</strong><p>列表中同时显示当前名称、新名称和状态，改动一目了然，点「开始重命名」之前不会动任何文件。</p></div>
+      <div class="card"><strong>可以撤销</strong><p>重命名完成后可以一键撤销，把文件恢复成改名前的名称。</p></div>
+      <div class="card"><strong>重名自动提醒</strong><p>两个文件改名后名称相同，或新名称已被别的文件占用时，列表会标出冲突的文件，这些文件不会被改动。</p></div>
+      <div class="card"><strong>从表格导入规则</strong><p>需要替换的内容很多时，可以在 Excel 或 CSV 表格里整理好，一次性导入。</p></div>
+      <div class="card"><strong>不联网，注重隐私</strong><p>应用不连接网络，文件只在你自己的电脑上处理。详见<a href="privacy.html">隐私政策</a>。</p></div>
+      <div class="card"><strong>界面简洁</strong><p>支持简体中文、繁体中文和 English，外观可以跟随系统，也可以固定为浅色或深色。</p></div>
+    </div>
+    <p>系统要求：macOS 14 或更新版本，配备 Apple 芯片的 Mac。</p>
+  </section>
+
+  <section id="start">
+    <h2>快速上手</h2>
+    <ol>
+      <li><strong>添加文件</strong>：点击左上角的「添加文件…」，选择文件或文件夹。也可以把文件或文件夹拖进窗口上方的虚线框。可以分多次添加。</li>
+      <li><strong>选择规则</strong>：点击右上角的规则下拉框，选择一种规则并填写设置。列表里的新名称会随着你的设置即时更新。</li>
+      <li><strong>检查预览</strong>：在「预览」列表中查看新名称，状态为「就绪」的文件会被处理。</li>
+      <li><strong>执行</strong>：点击右下角的「开始重命名」。完成后如需恢复，点击「撤销重命名」。</li>
+    </ol>
+
+    <h3>添加文件时的三个选项</h3>
+    <table>
+      <tr><th>选项</th><th>作用</th></tr>
+      <tr><td>加载子目录文件</td><td>添加文件夹时，连同它里面所有子文件夹中的文件一起读取。不勾选时只读取文件夹直接包含的文件。</td></tr>
+      <tr><td>改名对目录生效</td><td>让文件夹里的子文件夹也进入列表，这样子文件夹也可以改名。</td></tr>
+      <tr><td>清空文件</td><td>移除列表中的全部内容，不影响硬盘上的文件。</td></tr>
+    </table>
+    <p>注意：添加一个文件夹时，文件夹本身不会出现在列表里，出现在列表里的是它里面的内容。</p>
+
+    <h3>预览列表</h3>
+    <p>列表显示当前名称、新名称、状态、大小、创建时间和修改时间。双击某一列的标题可以按这一列排序：第一次双击为升序，第二次为降序，第三次恢复默认顺序。</p>
+  </section>
+
+  <section id="rules">
+    <h2>规则详解</h2>
+    <p>一次使用一条规则。在规则下拉框里选择别的规则，会替换掉当前规则。点击规则卡片右上角的垃圾桶图标可以删除当前规则。</p>
+    <p>所有规则都只修改文件名，不修改后缀（「更改后缀」规则除外），也不改变文件的内容。</p>
+
+    <h3>排序编号</h3>
+    <p>给每个文件一个编号，新名称由前缀、编号和后缀拼成，原来的名称不再保留。</p>
+    <table>
+      <tr><th>设置项</th><th>说明</th></tr>
+      <tr><td>前缀、后缀</td><td>放在编号前后的文字，可以留空。</td></tr>
+      <tr><td>起始</td><td>第一个文件的编号，默认从 1 开始。</td></tr>
+      <tr><td>位数</td><td>编号占几位，不足时在前面补 0，可在 1 到 10 位之间选择，默认 3 位。</td></tr>
+      <tr><td>排序依据</td><td>决定哪个文件排第一。可以按名称、大小、创建时间、修改时间来排，每种可选升序或降序，也可以添加多个排序依据逐级比较。不设置时按列表当前的顺序编号。</td></tr>
+    </table>
+    <div class="example"><span>例：</span>前缀填「照片-」，起始为 1，位数为 3，按修改时间升序，得到 <code>照片-001.jpg</code>、<code>照片-002.jpg</code>、<code>照片-003.jpg</code>。</div>
+
+    <h3>日期命名</h3>
+    <p>用文件自身的时间作为新名称，原来的名称不再保留。</p>
+    <table>
+      <tr><th>设置项</th><th>说明</th></tr>
+      <tr><td>时间来源</td><td>使用文件的创建时间或修改时间。</td></tr>
+      <tr><td>日期格式</td><td>从 6 种常用格式中选择，也可以自己填写。</td></tr>
+    </table>
+    <p>自定义格式时，用 <code>yyyy</code> 表示年、<code>MM</code> 表示月、<code>dd</code> 表示日、<code>HH</code> 表示时、<code>mm</code> 表示分、<code>ss</code> 表示秒，其它文字原样保留。格式中不能使用 <code>/</code> 和 <code>:</code>。</p>
+    <div class="example"><span>例：</span>选择格式 <code>yyyyMMdd_HHmmss</code>，得到 <code>20261210_143025.jpg</code>。</div>
+
+    <h3>加减前后缀</h3>
+    <p>在名称的开头或结尾添加文字，或者删除开头、结尾的若干字符。填写删除数量时，先执行删除，再添加前缀和后缀。</p>
+    <table>
+      <tr><th>设置项</th><th>说明</th></tr>
+      <tr><td>添加前缀、添加后缀</td><td>要添加的文字，可以留空。</td></tr>
+      <tr><td>删除前 n 个字符</td><td>去掉名称开头的 n 个字符。</td></tr>
+      <tr><td>删除后 n 个字符</td><td>去掉名称结尾的 n 个字符。</td></tr>
+    </table>
+    <div class="example"><span>例：</span>名称为 <code>IMG_北京之旅.jpg</code>，设置「删除前 4 个字符」并添加前缀「旅行-」，得到 <code>旅行-北京之旅.jpg</code>。</div>
+
+    <h3>匹配替换</h3>
+    <p>把名称中出现的某些文字替换成别的文字。替换的是名称中所有出现的位置，后缀不受影响。</p>
+    <ol>
+      <li>在第一个输入框填写要查找的内容，在第二个输入框填写替换后的内容。</li>
+      <li>输入的内容立即生效。点击「添加」可以把它存为一条小规则，最多保存 6 条，方便搭配使用。查找内容相同的两条小规则，后添加的会覆盖先添加的。</li>
+      <li>要删除某些文字，把替换内容留空。</li>
+      <li>默认区分大小写，不希望区分时取消勾选「区分大小写」。</li>
+    </ol>
+    <div class="example"><span>例：</span>查找「IMG」并替换为「照片」，<code>IMG_001.jpg</code> 变为 <code>照片_001.jpg</code>。</div>
+
+    <h4>从表格导入</h4>
+    <p>需要替换的内容很多时，可以把它们整理在表格里，一次导入：</p>
+    <ol>
+      <li>点击「示例文件」，保存一份内置的示例表格，按照它的格式填写。</li>
+      <li>表格可以是 <code>.xlsx</code>、<code>.xls</code> 或 <code>.csv</code> 文件，其中必须有名为 <code>Sheet1</code> 的工作表，A 列和 B 列的标题分别是「查找」和「替换」。</li>
+      <li>点击「导入匹配替换规则」，选择填写好的文件。</li>
+    </ol>
+    <p>导入后，卡片上会显示导入了几条规则、其中几条无效。点击「清空导入规则」可以取消导入的内容。</p>
+
+    <h3>字母大小写</h3>
+    <p>对名称中的英文字母进行转换，有四种方式：全部小写、全部大写、每个词首字母大写、首字母大写。</p>
+    <div class="example"><span>例：</span><code>my holiday photo.jpg</code> 选择「每个词首字母大写」后，变为 <code>My Holiday Photo.jpg</code>。</div>
+
+    <h3>字符清理</h3>
+    <p>勾选需要清理的项目，可以同时勾选多项：</p>
+    <table>
+      <tr><th>选项</th><th>作用</th></tr>
+      <tr><td>去首尾空格</td><td>删除名称开头和结尾的空格。</td></tr>
+      <tr><td>合并连续空格</td><td>把连续的多个空格合并成一个。</td></tr>
+      <tr><td>空格转下划线</td><td>把空格换成下划线。</td></tr>
+      <tr><td>全角转半角</td><td>把全角的字母、数字和符号换成普通的半角字符。</td></tr>
+      <tr><td>去表情符号</td><td>删除名称中的表情符号。</td></tr>
+      <tr><td>去不安全字符</td><td>删除 <code>/ \ : * ? " &lt; &gt; |</code> 等在文件名中容易引起问题的字符。</td></tr>
+      <tr><td>去空格</td><td>删除名称中的全部空格。</td></tr>
+      <tr><td>去数字</td><td>删除名称中的全部数字。</td></tr>
+      <tr><td>去大写字母</td><td>删除名称中的全部大写字母。</td></tr>
+      <tr><td>去小写字母</td><td>删除名称中的全部小写字母。</td></tr>
+      <tr><td>去汉字</td><td>删除名称中的全部汉字，中文标点保留。</td></tr>
+      <tr><td>去标点符号</td><td>删除名称中的全部标点符号。</td></tr>
+    </table>
+
+    <h3>更改后缀</h3>
+    <p>把列表中文件的后缀统一换成你填写的后缀。开头的点写不写都可以，例如填 <code>jpg</code> 或 <code>.jpg</code> 效果相同。留空表示删除后缀。原来没有后缀的文件会直接加上这个后缀。</p>
+    <div class="example"><span>例：</span>填写 <code>jpeg</code>，<code>照片.jpg</code> 变为 <code>照片.jpeg</code>。</div>
+    <p>注意：这个规则只改后缀，不会转换文件格式。</p>
+
+    <h3>查找与筛选</h3>
+    <p>这条规则不修改名称，它的作用是从列表中挑选文件。被选中的文件状态为「就绪」，之后可以对它们执行移动、拷贝或删除。</p>
+    <table>
+      <tr><th>设置项</th><th>说明</th></tr>
+      <tr><td>名称匹配</td><td>只保留名称中包含这段文字的文件。查找时不包含后缀。</td></tr>
+      <tr><td>区分大小写</td><td>勾选后，名称必须与填写内容的大小写完全一致才算匹配。</td></tr>
+      <tr><td>正则表达式</td><td>勾选后，「名称匹配」中填写的是正则表达式。「常用示例」菜单提供了一些现成的写法，选中后会自动填入，你可以在此基础上修改。</td></tr>
+      <tr><td>文件类型</td><td>勾选要保留的文件类型。一个都不勾选时，不按类型筛选。列表中有文件夹时，这里还会出现「目录」选项。</td></tr>
+      <tr><td>规则反置</td><td>勾选后结果相反：原本不匹配的文件变为「就绪」，匹配的文件不再保留。</td></tr>
+    </table>
+    <p>「名称匹配」和「文件类型」同时设置时，两个条件都要满足才会被选中。两者都留空时，这条规则不生效。</p>
+    <div class="example"><span>例：</span>想整理 2025 年的照片。勾选类型 <code>jpg</code>，「名称匹配」填写 <code>2025</code>，列表中名称含 2025 的 jpg 文件变为「就绪」，然后点击「移动就绪」，把它们移到专门的文件夹。</div>
+  </section>
+
+  <section id="status">
+    <h2>状态说明</h2>
+    <p>「预览」列表中的「状态」一列表示每个文件是否会被处理：</p>
+    <table>
+      <tr><th>状态</th><th>含义</th></tr>
+      <tr><td>就绪</td><td>会被处理。点击「开始重命名」后改名，点击移动、拷贝或删除按钮时也会包含它。</td></tr>
+      <tr><td>无变化</td><td>规则对它不起作用，新名称与当前名称相同，不会被处理。</td></tr>
+      <tr><td>未匹配筛选</td><td>没有通过「查找与筛选」规则，不会被任何操作处理。</td></tr>
+      <tr><td>与其他结果重名</td><td>有两个或更多文件改名后的名称相同。请调整规则，或者先处理其中的一部分。</td></tr>
+      <tr><td>目标已存在</td><td>新名称已经被同一文件夹里的其它文件占用。</td></tr>
+      <tr><td>无效</td><td>规则设置有问题，例如新名称为空，或填写的后缀、日期格式不可用。</td></tr>
+      <tr><td>包含非法字符</td><td>新名称中含有文件名不允许使用的字符 <code>/</code>。</td></tr>
+      <tr><td>读取不到时间</td><td>使用「日期命名」时，系统读不到这个文件的时间。</td></tr>
+    </table>
+    <p>使用「查找与筛选」规则时，被选中的文件即使名称不变，状态也是「就绪」，这样可以对它们执行移动、拷贝或删除。</p>
+  </section>
+
+  <section id="actions">
+    <h2>批量操作</h2>
+    <p>预览列表上方的按钮只作用于状态为「就绪」的文件：</p>
+    <table>
+      <tr><th>按钮</th><th>作用</th></tr>
+      <tr><td>删除就绪</td><td>把就绪的文件移到废纸篓，执行前会再次让你确认。</td></tr>
+      <tr><td>移动就绪</td><td>把就绪的文件移到你选择的文件夹。</td></tr>
+      <tr><td>拷贝就绪</td><td>把就绪的文件拷贝到你选择的文件夹，原文件保留不动。</td></tr>
+      <tr><td>移除就绪</td><td>把就绪的文件从列表中移除，不改动硬盘上的文件。</td></tr>
+      <tr><td>移除选中</td><td>把你在列表中选中的文件从列表中移除，不改动硬盘上的文件。</td></tr>
+      <tr><td>重新加载</td><td>重新读取已添加的文件和文件夹，恢复被移除的条目。</td></tr>
+    </table>
+    <p>窗口右下角的「开始重命名」和「撤销重命名」分别用于执行改名和恢复最近一次改名。</p>
+    <p>「移动就绪」和「拷贝就绪」时，如果目标文件夹里已有同名文件，这些文件会被标为「目标目录已存在同名文件」，不会被处理。</p>
+  </section>
+
+  <section id="faq">
     <h2>常见问题</h2>
 
-    <h3>如何添加文件？</h3>
-    <p>点击窗口左上角的「添加文件…」，在弹出的窗口中选择文件或文件夹；也可以直接把文件或文件夹拖进窗口上方的虚线框。</p>
-
-    <h3>为什么有些文件显示「就绪」，有些显示「无变化」？</h3>
-    <p>「就绪」表示当前规则会改变这个文件的名称，点击「开始重命名」后会被处理；「无变化」表示规则对它不起作用，不会被改动。</p>
-
     <h3>重命名后后悔了怎么办？</h3>
-    <p>重命名完成后，点击窗口右下角的「撤销重命名」即可恢复原来的名称。</p>
-
-    <h3>如何从表格导入查找替换规则？</h3>
-    <p>选择「匹配替换」规则，点击「导入匹配替换规则」，选择按示例格式整理好的 Excel 或 CSV 文件。</p>
+    <p>点击右下角的「撤销重命名」，文件会恢复成最近一次改名之前的名称。只能撤销最近一次的改名。</p>
 
     <h3>被「删除就绪」删除的文件还能找回吗？</h3>
     <p>可以。删除只是把文件移到废纸篓，并没有彻底删除，打开废纸篓即可还原。</p>
 
+    <h3>为什么有些文件显示「无变化」？</h3>
+    <p>规则对它不起作用，它的名称不会改变。这是正常现象，这些文件不会被处理。</p>
+
+    <h3>为什么提示「与其他结果重名」？</h3>
+    <p>两个文件改名后的名称完全相同。使用「排序编号」或「日期命名」通常可以避免这个问题。</p>
+
+    <h3>拖进来的文件夹为什么没有出现在列表里？</h3>
+    <p>添加文件夹时，进入列表的是文件夹里面的内容。如果想让文件夹里的子文件夹也进入列表，请勾选「改名对目录生效」。</p>
+
+    <h3>如何切换语言或外观？</h3>
+    <p>在屏幕左上角点击「Renamio」，选择「设置…」，或者按 <code>Command + ,</code>。在设置面板中可以选择语言和外观。</p>
+
     <h3>应用可以访问我电脑上的哪些文件？</h3>
-    <p>只有你主动添加或拖入的文件和文件夹。应用运行在 macOS 的沙盒中，无法读取其它文件。</p>
+    <p>只有你主动添加或拖入的文件和文件夹。应用运行在 macOS 的沙盒中，无法读取其它文件，也不会连接网络。</p>
   </section>
 
   <section>
@@ -58,13 +262,39 @@
     <p>如果遇到了这里没有提到的问题，或者有功能建议，请发邮件至 <a href="mailto:543220298@qq.com">543220298@qq.com</a>，我们会在 2 个工作日内回复。</p>
   </section>
 
+  <hr>
+
   <section lang="en">
     <h2>English</h2>
-    <p><strong>Add files:</strong> click "添加文件…" (Add Files) in the top left, or drag files and folders into the dashed area at the top of the window.</p>
-    <p><strong>Undo a rename:</strong> after renaming, click "撤销重命名" (Undo Rename) in the bottom right to restore the original names.</p>
-    <p><strong>Deleted files:</strong> "删除就绪" moves files to the Trash. You can restore them from the Trash at any time.</p>
-    <p><strong>File access:</strong> Renamio runs in the macOS sandbox and can only access the files and folders you choose to add.</p>
-    <p><strong>Contact:</strong> for questions or feedback, email <a href="mailto:543220298@qq.com">543220298@qq.com</a>.</p>
+    <p>Renamio is a batch file renaming app for Mac. Add files or folders, pick a rule, and the list immediately shows the new name of every file. Nothing is changed until you click <code>开始重命名</code> (Start Renaming).</p>
+
+    <h3>Rules</h3>
+    <table>
+      <tr><th>Rule</th><th>What it does</th></tr>
+      <tr><td>排序编号 (Numbering)</td><td>Numbers the files in order, e.g. <code>Photo-001.jpg</code>. Set a prefix, a suffix, the starting number, the digit count and the sort order.</td></tr>
+      <tr><td>日期命名 (Date naming)</td><td>Names files by their creation or modification date, e.g. <code>20261210_143025.jpg</code>.</td></tr>
+      <tr><td>加减前后缀 (Prefix and suffix)</td><td>Adds text to the start or end of names, or removes characters from the start or end.</td></tr>
+      <tr><td>匹配替换 (Find and replace)</td><td>Replaces text in names. You can import a list of replacements from an Excel or CSV file.</td></tr>
+      <tr><td>字母大小写 (Letter case)</td><td>Converts names to lowercase, UPPERCASE, Capitalized Words or First letter capital.</td></tr>
+      <tr><td>字符清理 (Clean up characters)</td><td>Removes spaces, digits, emoji and other unwanted characters.</td></tr>
+      <tr><td>更改后缀 (Change extension)</td><td>Changes the file extension.</td></tr>
+      <tr><td>查找与筛选 (Filter)</td><td>Selects files by name or type so you can move, copy or delete them together.</td></tr>
+    </table>
+    <p>One rule is used at a time. Choosing a different rule replaces the current one.</p>
+
+    <h3>Other features</h3>
+    <ul>
+      <li><strong>Preview first:</strong> the list shows the current name, the new name and a status for every file.</li>
+      <li><strong>Undo:</strong> click <code>撤销重命名</code> (Undo Rename) to restore the names from the last rename.</li>
+      <li><strong>Conflict detection:</strong> files that would end up with a duplicate or occupied name are marked and left untouched.</li>
+      <li><strong>Move, copy or delete:</strong> the buttons above the list act on files marked <code>就绪</code> (ready). <code>删除就绪</code> moves files to the Trash, so they can be restored.</li>
+      <li><strong>Private:</strong> the app does not connect to the internet and only accesses the files you choose. See the <a href="privacy.html">Privacy Policy</a>.</li>
+      <li><strong>Languages:</strong> Simplified Chinese, Traditional Chinese and English.</li>
+    </ul>
+    <p>Requires macOS 14 or later on a Mac with Apple silicon.</p>
+
+    <h3>Contact</h3>
+    <p>For questions or feedback, email <a href="mailto:543220298@qq.com">543220298@qq.com</a>.</p>
   </section>
 </main>
 </body>
