@@ -1,1 +1,1 @@
-# renamio-support
+# namecomb-support
